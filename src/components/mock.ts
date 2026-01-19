@@ -85,7 +85,7 @@ const randomInt = (min: number, max: number) => Math.floor(Math.random() * (max 
 
 export const request = (tabNumber: number) => {
   console.log(`Requesting data for tab ${tabNumber}`);
-  const shouldFail = Math.random() < 0.2; // 20% chance to fail
+  const shouldFail = Math.random() < 0.5; // 20% chance to fail
   return sleep(randomInt(500, 1500)).then(() => {
     if (shouldFail) {
       return Promise.reject(new Error(`Failed to load data for tab ${tabNumber}`));
